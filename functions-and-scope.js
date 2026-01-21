@@ -20,7 +20,7 @@ function getCountCumLaude (gradesArray) {
     let countCumLaude = 0;
     for (let i = 0; i < gradesArray.length; i++) {
         switch (gradesArray[i] >= 8) {
-            case (true):
+            case true:
                 countCumLaude++;
                 break;
             default:
