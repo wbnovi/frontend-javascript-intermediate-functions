@@ -73,7 +73,7 @@ console.log(cumLaude([8, 9, 4, 6, 10]))
 
 function getGradesAverage(gradesArray) {
     let sum = 0;
-    let average = 0
+    let average = 0;
     for (let i = 0; i < gradesArray.length; i++) {
         sum = sum + gradesArray[i];
     }
