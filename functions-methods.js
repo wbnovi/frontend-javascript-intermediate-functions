@@ -9,8 +9,16 @@
 // getEmailDomain("t.mellink@novi.nl") geeft novi.nl
 // getEmailDomain("a.wiersma@outlook.com") geeft outlook.com
 
+console.log(`====================
+     OPDRACHT 1
+====================`)
 
+function getEmailDomain(email) {
+    email = email.split("@")[1]
+    return email
+}
 
+console.log(getEmailDomain("juice@juice.ua"))
 
 /* Opdracht  2 */
 // Schrijf een functie genaamd typeOfEmail, die een emailadres verwacht. De functie checkt of het emailadres een novi domein heeft (medewerker), een novi-education domein (student), of extern domein (zoals gmail of outlook)
@@ -20,7 +28,25 @@
 // typeOfEmail("novi.nlaapjesk@outlook.com") geeft geeft "Extern" <-- deze moet het ook doen!
 // typeOfEmail("a.wiersma@outlook.com") geeft "Extern"
 
+console.log(`====================
+     OPDRACHT 2
+====================`)
 
+function typeOfEmail(email) {
+    let domain = getEmailDomain(email).toLowerCase()
+    switch (domain) {
+        case "novi-education.nl":
+            return "Student";
+        case "novi.nl":
+            return "Medewerker";
+        default:
+            return "Extern";
+    }
+}
+
+console.log(typeOfEmail("juice@juice.ua"))
+console.log(typeOfEmail("jane.dough@novi.nl"))
+console.log(typeOfEmail("john.dough@novi-education.nl"))
 
 /* Opdracht  3 */
 // Schrijf een functie genaamd checkEmailValidity, die een emailadres verwacht en checkt of het emailadres valide is. De functie returned true of false, afhankelijk van de uitkomst.
@@ -34,3 +60,41 @@
 // checkEmailValidity("n.eekenanovi.nl") geeft false - want geen @
 // checkEmailValidity("n.eeken@novinl.") geeft false - want de punt mag niet als laatst
 // checkEmailValidity("tessmellink@novi,nl") geeft false - want er staat een komma in
+
+console.log(`====================
+     OPDRACHT 3
+====================`)
+
+function checkEmailValidity(email) {
+    let validity = true;
+    if (email.search(/@/) === -1) {
+        validity = false;
+    } else if (email.search(/,/) !== -1) {
+        validity = false;
+    } else if (email.endsWith(".") === true) {
+        validity = false;
+    } else {}
+    return validity;
+}
+
+console.log(checkEmailValidity("n.eeken@novi.nl"));
+console.log(checkEmailValidity("tessmellink@novi.nl"))
+console.log(checkEmailValidity("n.eekenanovi.nl"))
+console.log(checkEmailValidity("n.eeken@novinl."))
+console.log(checkEmailValidity("tessmellink@novi,nl"))
+
+console.log(`        _____                   /|
+        |   \\      ____        / |
+  __    |    \\    /\\   |      /  ;
+ /\\  \\  |     \\  /  \\  |     /  ;
+/,'\\  \\ |      \\/  : \\ |    /   ;
+~  ;   \\|      /   :  \\|   /   ;
+   |    \\     /   :'  |   /    ;
+   |     \\   /    :   |  /    ;
+   |      \\ /    :'   | /     ;
+   |       /     :    |/     ;
+   |      /     :'    |      ;
+    \\    /      :     |     ;
+     \\  /      :'     |     ;
+      \\       :'      |    ;
+       \\______:_______|___;`)
